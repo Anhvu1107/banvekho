@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CAD Kho Lạnh · Thiết kế panel</title>
+    <link rel="stylesheet" href="/static/style.css?v=231" />
+    <script defer src="/static/js/view.js?v=223"></script>
+    <script defer src="/static/js/side-view.js?v=223"></script>
+    <script defer src="/static/js/app.js?v=231"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap head">
+        <div class="brand">
+          <svg
+            width="36"
+            height="38"
+            viewBox="0 0 36 38"
+            fill="none"
+            stroke="#54ebcf"
+            stroke-width="2.3"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M2 10 18 1 34 10 34 28 18 37 2 28Z M2 10 18 19 34 10 M18 19V37 M10 6 26 15V32 M10 15V32"
+            /></svg
+          >CAD Kho Lạnh
+        </div>
+        <span id="state" role="status">Đang mở…</span>
+        <button id="excel" disabled><i data-icon="sheet"></i>Excel</button>
+        <button id="dxf" disabled><i data-icon="save"></i>Xuất DXF</button>
+        <button class="primary" id="pdfAll" disabled title="Mặt bằng, nóc đáy và hình chiếu cạnh trên một trang A4 ngang">
+          <i data-icon="file"></i>Xuất PDF
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <nav id="presets_container" aria-label="Chọn mẫu kho">
+        <strong>Mẫu nhanh</strong>
+        <button data-preset="0">Tiêu chuẩn <span>2,5 × 3 m</span></button>
+        <button data-preset="0" id="alignedWalls" title="Xếp hai vách dài cùng chiều">
+          Cùng chiều <span>PS 75</span>
+        </button>
+        <button data-preset="1">Kho đông <span>3 × 4 m</span></button>
+        <button data-preset="2">Kho lớn <span>4 × 6 m</span></button>
+        <button data-preset="3"><i data-icon="shape"></i>Kho chữ L</button>
+        <button data-preset="4"><i data-icon="poly"></i>Kho vát góc</button>
+      </nav>
+      <div id="notice" role="alert" hidden></div>
+      <div class="layout">
+        <aside>
+          <section>
+            <div class="switch">
+              <button id="btn_mode_rect"><i data-icon="rect"></i>Chữ nhật</button
+              ><button id="btn_mode_poly"><i data-icon="poly"></i>Đa giác</button>
+            </div>
+            <h2><i data-icon="ruler"></i>Kích thước phủ bì <small>mm</small></h2>
+            <div id="panel_rect_dims" class="fields three">
+              <label>Rộng<input type="number" id="inp_w" value="2500" step="any" required /></label>
+              <label>Dài<input type="number" id="inp_l" value="3000" step="any" required /></label>
+              <label>Cao<input type="number" id="inp_h" value="2200" step="any" required /></label>
+            </div>
+            <div id="panel_poly_dims" hidden>
+              <label
+                >Chiều cao kho<input type="number" id="inp_h_poly" value="2200" step="any" required
+              /></label>
+              <div class="tools">
+                <button id="tool_btn_pen"><i data-icon="pen"></i>Vẽ mới</button
+                ><button id="straight">Nắn 90°</button><button id="undo">Hoàn tác</button>
+              </div>
+              <div id="edge_inputs_container"></div>
+              <button class="full" id="addEdge">+ Thêm cạnh</button>
+              <p class="note">
+                Kéo các chấm trên mặt bằng để chỉnh góc. Đổi độ dài một cạnh sẽ dịch các đỉnh liên quan.
+              </p>
+            </div>
+            <hr />
+            <h2><i data-icon="layers"></i>Quy cách panel <small>mm</small></h2>
+            <div class="fields">
+              <label
+                >Độ dày<select id="inp_thick">
+                  <option>50</option>
+                  <option selected>75</option>
+                  <option>100</option>
+                  <option>125</option>
+                  <option>150</option>
+                  <option>175</option>
+                  <option>200</option>
+                </select></label
+              >
+              <label
+                >Khổ chuẩn<input id="inp_std_w" type="number" step="any" list="stock" value="1220" required
+              /></label>
+              <datalist id="stock">
+                <option>1220</option>
+                <option>1200</option>
+                <option>1150</option>
+                <option>1130</option>
+                <option>1000</option>
+              </datalist>
+            </div>
+            <div id="row_corner_settings" class="fields">
+              <label>Mí góc<input id="inp_corner" type="number" step="any" value="30" required /></label>
+              <label
+                >Vách chạy suốt<select id="inp_corner_dir">
+                  <option value="auto">Tự động</option>
+                  <option value="length">Chiều dài</option>
+                  <option value="width">Chiều rộng</option>
+                </select></label
+              >
+            </div>
+            <p id="direction" class="info"></p>
+            <details id="extra">
+              <summary>Tùy chỉnh vật tư</summary>
+              <div class="fields">
+                <label
+                  >Khổ tối thiểu<input id="inp_min_w" type="number" value="100" step="any" required
+                /></label>
+                <label>Tỷ trọng xốp<input id="inp_density" value="14 / 16 kg/m³" maxlength="32" /></label>
+              </div>
+              <p class="note">Khổ tối thiểu 0 để giữ phần dư. Mí 0 để ghép phẳng.</p>
+              <label class="check"><input type="checkbox" id="bottomU" />Dùng U thay V ở chân kho</label>
+              <label id="alignmentRow" class="check"
+                ><input type="checkbox" id="alignLong" />Xếp hai vách dài cùng chiều</label
+              >
+              <p id="trimHint" class="note"></p>
+            </details>
+          </section>
+          <section>
+            <details id="project">
+              <summary><i data-icon="file"></i>Thông tin công trình</summary>
+              <label>Tên bản vẽ<input id="inp_title" value="KHO LẠNH" maxlength="70" /></label>
+              <label
+                >Đơn vị sản xuất<input
+                  id="inp_company"
+                  placeholder="Nhập tên đơn vị"
+                  maxlength="95"
+              /></label>
+              <label
+                >Khách hàng<input id="inp_client" placeholder="Nhập tên khách hàng" maxlength="65"
+              /></label>
+              <label
+                >Ghi chú hồ sơ<input id="inp_note" maxlength="94" placeholder="In trên PDF và DXF"
+              /></label>
+              <label>Ngày vẽ<input id="inp_date" maxlength="28" /></label>
+            </details>
+          </section>
+          <button id="btn_update" class="full"><i data-icon="refresh"></i>Tính lại bản vẽ</button>
+        </aside>
+        <article>
+          <div class="stats">
+            <div>
+              <span>Lọt lòng <small>mm</small></span
+              ><b id="lbl_inner_dims">—</b>
+            </div>
+            <div><span>Diện tích phủ bì</span><b id="lbl_total_area">—</b></div>
+            <div><span>Panel cần cắt</span><b id="lbl_panels_count">—</b></div>
+            <div><span>V trong / ngoài</span><b id="lbl_v_trim">—</b></div>
+          </div>
+          <div id="warnings" hidden></div>
+          <div class="info" id="drawingNotice" hidden></div>
+          <section class="viewer">
+            <div class="toolbar">
+              <div class="tabs">
+                <button id="tab1" data-tab="plan"><i data-icon="rect"></i>Mặt bằng</button
+                ><button id="tab2" data-tab="roof"><i data-icon="layers"></i>Nóc / đáy</button
+                ><button id="tab3" data-tab="iso"><i data-icon="cube"></i>3D</button>
+              </div>
+              <div id="zoom">
+                <button id="minus" aria-label="Thu nhỏ">−</button><span id="lbl_zoom_level">100%</span
+                ><button id="plus" aria-label="Phóng to">+</button
+                ><button id="fit" title="Vừa khung" aria-label="Vừa khung"><i data-icon="fit"></i></button>
+              </div>
+            </div>
+            <div id="roofTools" class="viewTools" hidden>
+              <div class="viewSwitch" role="group" aria-label="Cách xem nóc và đáy">
+                <button data-roof="section" class="active" aria-pressed="true">Mặt cắt</button>
+                <button data-roof="sheets" aria-pressed="false">Sơ đồ tấm</button>
+              </div>
+              <span id="roofCount"></span>
+              <button id="pdf" disabled><i data-icon="save"></i>PDF nóc đáy</button>
+            </div>
+            <div id="isoTools" class="viewTools" hidden>
+              <div class="viewSwitch" role="group" aria-label="Góc nhìn 3D">
+                <button data-iso="side" class="active" aria-pressed="true">Hình chiếu cạnh</button>
+                <button data-iso="outside" aria-pressed="false">Bên ngoài</button>
+              </div>
+              <label id="sideDimOption"><input type="checkbox" id="sideDims" checked />Kích thước</label>
+            </div>
+            <div class="drawing">
+              <canvas id="cadCanvas" aria-label="Bản vẽ panel kho lạnh"></canvas>
+              <div id="penBar" hidden>
+                <button id="backPoint">Bỏ điểm cuối</button><button id="cancel">Hủy</button
+                ><button id="closeShape" class="primary">Khép hình</button>
+              </div>
+              <div id="overlay" hidden></div>
+            </div>
+            <footer>
+              <span id="tip"></span
+              ><span class="legend"><em></em>Mí ghép <b>+ −</b> Ngàm <span>mm</span></span>
+            </footer>
+          </section>
+          <section class="bom">
+            <h2><i data-icon="list"></i>Bảng cắt panel <span id="area_cut"></span></h2>
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Vị trí</th>
+                    <th>Khổ × chiều dài (mm)</th>
+                    <th>Số tấm</th>
+                    <th>Gia công</th>
+                  </tr>
+                </thead>
+                <tbody id="tbl_cutting_body"></tbody>
+              </table>
+            </div>
+            <p class="note" id="bomHint"></p>
+          </section>
+        </article>
+      </div>
+    </main>
+  </body>
+</html>

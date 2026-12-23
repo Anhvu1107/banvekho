@@ -1,0 +1,30 @@
+# Môi trường và tệp tạm
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.vscode/
+.idea/
+.env
+.env.*
+*.log
+Thumbs.db
+Desktop.ini
+
+# Bản chạy Windows phát hành riêng ở GitHub Releases
+/build/
+/dist/
+*.spec
+*.exe
+*.zip
+
+# Hồ sơ công trình và bảng tính cá nhân
+/output/
+*.pdf
+*.dxf
+*.dwg
+*.xlsx
+*.xls
+*.xlsm
+!core/template.xlsx

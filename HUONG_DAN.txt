@@ -1,0 +1,28 @@
+CAD KHO LẠNH  |  WINDOWS 64-BIT
+
+MỞ PHẦN MỀM
+
+1. Nếu nhận được tệp ZIP, bấm chuột phải và chọn Extract All (Giải nén tất cả).
+2. Nhấp đúp CADKhoLanh.exe. Lần đầu có thể mất vài giây.
+3. Trình duyệt mặc định sẽ mở bản vẽ. Có thể thu nhỏ cửa sổ CAD Kho Lạnh.
+   Nếu đóng nhầm thẻ trình duyệt, bấm Mở bản vẽ trong cửa sổ này.
+
+Không cần cài Python. Phần mềm chạy trên máy, dùng được khi không có mạng.
+
+VẼ VÀ IN
+
+Chọn mẫu hoặc nhập kích thước bằng mm. Điền mục Thông tin công trình trước khi in.
+
+• Xuất PDF lưu mặt bằng, nóc đáy, hình chiếu cạnh và khung tên trên một trang A4 ngang.
+• Nóc / đáy → PDF nóc đáy lưu riêng mặt cắt và bảng cắt kho chữ nhật.
+• Xuất DXF lưu bản vẽ CAD. Excel lưu bảng dự toán và danh sách tấm.
+  Trong trang Dự toán, điền đơn giá vào các ô vàng E8 đến E14 để tính thành tiền.
+
+Tệp xuất nằm trong thư mục tải xuống của trình duyệt, thường là Downloads.
+Nhấn Ctrl + J trong trình duyệt để xem danh sách tệp vừa tải.
+
+KẾT THÚC
+
+Xuất các tệp cần giữ rồi bấm Thoát ứng dụng. Đóng thẻ trình duyệt chỉ đóng trang vẽ.
+Trình duyệt lưu lần nhập gần nhất theo máy, hồ sơ trình duyệt và địa chỉ cục bộ.
+Khi chuyển máy, hãy chép riêng những tệp công trình đã xuất mà bạn cần.
